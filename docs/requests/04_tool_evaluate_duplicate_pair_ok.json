@@ -1,0 +1,14 @@
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "method": "tools/call",
+  "params": {
+    "name": "evaluate_duplicate_pair",
+    "arguments": {
+      "element": "Fe",
+      "original": 58.1,
+      "duplicate": 58.4,
+      "duplicate_type": "field"
+    }
+  }
+}

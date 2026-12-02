@@ -1,0 +1,19 @@
+{
+  "jsonrpc": "2.0",
+  "id": 8,
+  "result": {
+    "resourceTemplates": [
+      {
+        "_meta": {
+          "fastmcp": {
+            "tags": []
+          }
+        },
+        "description": "Return the maximum RPD limits for one analyte (Fe, SiO2, Al2O3, P or LOI).",
+        "mimeType": "application/json",
+        "name": "element_rules",
+        "uriTemplate": "qaqc://rules/{element}"
+      }
+    ]
+  }
+}

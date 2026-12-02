@@ -1,0 +1,16 @@
+{
+  "jsonrpc": "2.0",
+  "id": 14,
+  "result": {
+    "description": "Prepare a troubleshooting checklist for a CRM result that is outside limits.",
+    "messages": [
+      {
+        "content": {
+          "text": "A lab reported SiO2 = 13.6 wt% for CRM-LG03.\n1. Call check_crm_performance with these values.\n2. If the status is PASS, say so and stop.\n3. Otherwise explain the z-score in plain language, then list likely causes under: sample handling, preparation, instrument or calibration, and data entry.\n4. End with a recommended action for the batch.",
+          "type": "text"
+        },
+        "role": "user"
+      }
+    ]
+  }
+}

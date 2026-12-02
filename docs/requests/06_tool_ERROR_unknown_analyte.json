@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 6,
+  "method": "tools/call",
+  "params": {
+    "name": "check_crm_performance",
+    "arguments": {
+      "crm_id": "CRM-MG02",
+      "element": "Cu",
+      "measured_value": 58.9
+    }
+  }
+}

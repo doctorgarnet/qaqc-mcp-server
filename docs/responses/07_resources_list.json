@@ -1,0 +1,19 @@
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "result": {
+    "resources": [
+      {
+        "_meta": {
+          "fastmcp": {
+            "tags": []
+          }
+        },
+        "description": "Return the synthetic CRM catalogue: certified value and SD (wt%) for each analyte.",
+        "mimeType": "application/json",
+        "name": "crm_certificates",
+        "uri": "qaqc://crm-certificates"
+      }
+    ]
+  }
+}

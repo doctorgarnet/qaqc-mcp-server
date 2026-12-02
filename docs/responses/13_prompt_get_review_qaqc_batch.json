@@ -1,0 +1,16 @@
+{
+  "jsonrpc": "2.0",
+  "id": 13,
+  "result": {
+    "description": "Prepare a review of an assay batch that ends in an accept, hold or re-assay decision.",
+    "messages": [
+      {
+        "content": {
+          "text": "You are a geochemist reviewing QA/QC for batch BATCH-0042, analyte Fe.\nResults supplied: CRM-MG02=58.9; dup field 58.1 vs 58.4\n1. Read qaqc://crm-certificates and qaqc://rules/Fe.\n2. Call check_crm_performance for each CRM result.\n3. Call evaluate_duplicate_pair for each duplicate pair.\n4. Give a table of the checks, then an overall decision: ACCEPT, HOLD or RE-ASSAY, with one sentence why.",
+          "type": "text"
+        },
+        "role": "user"
+      }
+    ]
+  }
+}

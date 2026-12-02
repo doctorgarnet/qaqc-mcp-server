@@ -1,0 +1,87 @@
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "tools": [
+      {
+        "_meta": {
+          "fastmcp": {
+            "tags": []
+          }
+        },
+        "description": "Check a certified reference material (CRM) result using a z-score.",
+        "inputSchema": {
+          "properties": {
+            "crm_id": {
+              "type": "string",
+              "description": "CRM id: CRM-HG01, CRM-MG02 or CRM-LG03."
+            },
+            "element": {
+              "type": "string",
+              "description": "Analyte: Fe, SiO2, Al2O3, P or LOI."
+            },
+            "measured_value": {
+              "type": "number",
+              "description": "Lab result in wt%."
+            }
+          },
+          "required": [
+            "crm_id",
+            "element",
+            "measured_value"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "check_crm_performance",
+        "outputSchema": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "title": "Check Crm Performance"
+      },
+      {
+        "_meta": {
+          "fastmcp": {
+            "tags": []
+          }
+        },
+        "description": "Evaluate an original and duplicate assay pair using relative percent difference (RPD).",
+        "inputSchema": {
+          "properties": {
+            "element": {
+              "type": "string",
+              "description": "Analyte: Fe, SiO2, Al2O3, P or LOI."
+            },
+            "original": {
+              "type": "number",
+              "description": "Original assay in wt%."
+            },
+            "duplicate": {
+              "type": "number",
+              "description": "Duplicate assay in wt%."
+            },
+            "duplicate_type": {
+              "type": "string",
+              "description": "'field' or 'lab'."
+            }
+          },
+          "required": [
+            "element",
+            "original",
+            "duplicate",
+            "duplicate_type"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "evaluate_duplicate_pair",
+        "outputSchema": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "title": "Evaluate Duplicate Pair"
+      }
+    ]
+  }
+}

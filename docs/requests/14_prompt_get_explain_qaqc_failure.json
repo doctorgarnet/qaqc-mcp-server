@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 14,
+  "method": "prompts/get",
+  "params": {
+    "name": "explain_qaqc_failure",
+    "arguments": {
+      "crm_id": "CRM-LG03",
+      "element": "SiO2",
+      "measured_value": "13.6"
+    }
+  }
+}

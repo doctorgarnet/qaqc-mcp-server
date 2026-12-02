@@ -1,0 +1,8 @@
+{
+  "jsonrpc": "2.0",
+  "id": 11,
+  "error": {
+    "code": -32603,
+    "message": "Error reading resource 'qaqc://rules/Cu': Choose one of: Fe, SiO2, Al2O3, P, LOI."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "text": "{\"crm_id\":\"CRM-MG02\",\"element\":\"Fe\",\"measured_value\":58.9,\"certified_value\":58.2,\"z_score\":2.333,\"status\":\"WARNING\"}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "crm_id": "CRM-MG02",
+      "element": "Fe",
+      "measured_value": 58.9,
+      "certified_value": 58.2,
+      "z_score": 2.333,
+      "status": "WARNING"
+    }
+  }
+}

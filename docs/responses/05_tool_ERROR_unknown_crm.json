@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 5,
+  "result": {
+    "content": [
+      {
+        "text": "Error calling tool 'check_crm_performance': Unknown CRM id. Choose one of: CRM-HG01, CRM-MG02, CRM-LG03.",
+        "type": "text"
+      }
+    ],
+    "isError": true
+  }
+}

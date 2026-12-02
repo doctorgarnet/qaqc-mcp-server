@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 13,
+  "method": "prompts/get",
+  "params": {
+    "name": "review_qaqc_batch",
+    "arguments": {
+      "batch_id": "BATCH-0042",
+      "element": "Fe",
+      "results": "CRM-MG02=58.9; dup field 58.1 vs 58.4"
+    }
+  }
+}

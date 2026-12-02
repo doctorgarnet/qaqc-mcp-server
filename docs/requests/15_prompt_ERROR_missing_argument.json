@@ -1,0 +1,11 @@
+{
+  "jsonrpc": "2.0",
+  "id": 15,
+  "method": "prompts/get",
+  "params": {
+    "name": "explain_qaqc_failure",
+    "arguments": {
+      "crm_id": "CRM-LG03"
+    }
+  }
+}

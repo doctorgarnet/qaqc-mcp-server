@@ -1,0 +1,55 @@
+{
+  "jsonrpc": "2.0",
+  "id": 12,
+  "result": {
+    "prompts": [
+      {
+        "_meta": {
+          "fastmcp": {
+            "tags": []
+          }
+        },
+        "arguments": [
+          {
+            "name": "batch_id",
+            "required": true
+          },
+          {
+            "name": "element",
+            "required": true
+          },
+          {
+            "name": "results",
+            "required": true
+          }
+        ],
+        "description": "Prepare a review of an assay batch that ends in an accept, hold or re-assay decision.",
+        "name": "review_qaqc_batch"
+      },
+      {
+        "_meta": {
+          "fastmcp": {
+            "tags": []
+          }
+        },
+        "arguments": [
+          {
+            "name": "crm_id",
+            "required": true
+          },
+          {
+            "name": "element",
+            "required": true
+          },
+          {
+            "description": "Provide a value matching the following JSON schema: {\"type\":\"number\"}. Encode non-string values as JSON.",
+            "name": "measured_value",
+            "required": true
+          }
+        ],
+        "description": "Prepare a troubleshooting checklist for a CRM result that is outside limits.",
+        "name": "explain_qaqc_failure"
+      }
+    ]
+  }
+}

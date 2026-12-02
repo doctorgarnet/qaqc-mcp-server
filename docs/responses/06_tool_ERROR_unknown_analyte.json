@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 6,
+  "result": {
+    "content": [
+      {
+        "text": "Error calling tool 'check_crm_performance': Unknown analyte. Choose one of: Fe, SiO2, Al2O3, P, LOI.",
+        "type": "text"
+      }
+    ],
+    "isError": true
+  }
+}
