@@ -1,0 +1,326 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Geochemical QAQC API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Root",
+        "description": "Describe the service and link to its documentation.",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "description": "Report that the service is running.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/crm-check": {
+      "get": {
+        "summary": "Crm Check",
+        "description": "Check a CRM result using a z-score.",
+        "operationId": "crm_check_crm_check_get",
+        "parameters": [
+          {
+            "name": "crm_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Crm Id"
+            }
+          },
+          {
+            "name": "element",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "Fe",
+                "SiO2",
+                "Al2O3",
+                "P",
+                "LOI"
+              ],
+              "type": "string",
+              "title": "Element"
+            }
+          },
+          {
+            "name": "measured_value",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "title": "Measured Value"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CRMResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/duplicate-check": {
+      "get": {
+        "summary": "Duplicate Check",
+        "description": "Evaluate an original and duplicate pair using RPD.",
+        "operationId": "duplicate_check_duplicate_check_get",
+        "parameters": [
+          {
+            "name": "element",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "Fe",
+                "SiO2",
+                "Al2O3",
+                "P",
+                "LOI"
+              ],
+              "type": "string",
+              "title": "Element"
+            }
+          },
+          {
+            "name": "original",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "title": "Original"
+            }
+          },
+          {
+            "name": "duplicate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "title": "Duplicate"
+            }
+          },
+          {
+            "name": "duplicate_type",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "field",
+                "lab"
+              ],
+              "type": "string",
+              "title": "Duplicate Type"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DuplicateResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CRMResult": {
+        "properties": {
+          "crm_id": {
+            "type": "string",
+            "title": "Crm Id",
+            "description": "CRM id"
+          },
+          "element": {
+            "type": "string",
+            "title": "Element",
+            "description": "Analyte"
+          },
+          "measured_value": {
+            "type": "number",
+            "title": "Measured Value",
+            "description": "Lab result in wt%"
+          },
+          "certified_value": {
+            "type": "number",
+            "title": "Certified Value",
+            "description": "Certified value in wt%"
+          },
+          "z_score": {
+            "type": "number",
+            "title": "Z Score",
+            "description": "(measured - certified) / SD"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "PASS, WARNING or FAIL"
+          }
+        },
+        "type": "object",
+        "required": [
+          "crm_id",
+          "element",
+          "measured_value",
+          "certified_value",
+          "z_score",
+          "status"
+        ],
+        "title": "CRMResult"
+      },
+      "DuplicateResult": {
+        "properties": {
+          "element": {
+            "type": "string",
+            "title": "Element",
+            "description": "Analyte"
+          },
+          "duplicate_type": {
+            "type": "string",
+            "title": "Duplicate Type",
+            "description": "field or lab"
+          },
+          "rpd_pct": {
+            "type": "number",
+            "title": "Rpd Pct",
+            "description": "Relative percent difference in %"
+          },
+          "max_rpd_pct": {
+            "type": "number",
+            "title": "Max Rpd Pct",
+            "description": "Maximum allowed RPD in %"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "PASS or FAIL"
+          }
+        },
+        "type": "object",
+        "required": [
+          "element",
+          "duplicate_type",
+          "rpd_pct",
+          "max_rpd_pct",
+          "status"
+        ],
+        "title": "DuplicateResult"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
