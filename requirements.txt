@@ -1,4 +1,4 @@
-fastmcp
+fastmcp==4.2.6
 fastapi
 uvicorn
 httpx
