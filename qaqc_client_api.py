@@ -60,7 +60,11 @@ async def call_llm(user_text: str) -> str:
             f"{LLM_BASE_URL}/chat/completions", json=payload, headers={"Authorization": f"Bearer {api_key}"}
         )
     if reply.status_code != 200:
-        raise HTTPException(status_code=502, detail=f"The model API returned status {reply.status_code}.")
+        # Show the API's own message (it never contains our key) so problems are easy to diagnose.
+        raise HTTPException(
+            status_code=502,
+            detail=f"The model API returned status {reply.status_code} for model {LLM_MODEL}: {reply.text[:300]}",
+        )
     return reply.json()["choices"][0]["message"]["content"].strip()
 
 
